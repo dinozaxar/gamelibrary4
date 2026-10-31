@@ -154,6 +154,12 @@ namespace gamelibrary4.Services
                 users[existing] = CurrentUser;
                 SaveUsers(users);
             }
+            else
+            {
+                // На всякий случай: если юзера почему-то нет в списке — добавим
+                users.Add(CurrentUser);
+                SaveUsers(users);
+            }
         }
         // ==================== АВАТАР ====================
 

@@ -61,7 +61,7 @@
                 </ItemsControl.ItemsPanel>
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border Width="220" Height="200"
+                        <Border Width="220" Height="230"
                                 Background="{DynamicResource SurfaceBrush}"
                                 BorderBrush="{DynamicResource CoralBrush}"
                                 BorderThickness="1"

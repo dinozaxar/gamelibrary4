@@ -42,7 +42,9 @@
                     <Button x:Name="RecordsButton" Content="Рекорды"
                             Style="{StaticResource MenuButton}"
                             Click="RecordsButton_Click"/>
-                    <Button Content="Все игры" Style="{StaticResource MenuButton}"/>
+                    <Button x:Name="AllGamesButton" Content="Все игры"
+                            Style="{StaticResource MenuButton}"
+                            Click="AllGamesButton_Click"/>
                     <Button Content="Настройки" Style="{StaticResource MenuButton}"/>
                 </StackPanel>
 

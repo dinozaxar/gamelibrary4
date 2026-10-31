@@ -119,6 +119,16 @@ namespace gamelibrary4
             ContentHost.Content = new DocsView();
         }
 
+        private void ShowAllGames()
+        {
+            CloseCurrentGame();
+            var view = new AllGamesView();
+            view.GameRequested += OnGameRequested;
+            ContentHost.Content = view;
+        }
+
+        private void AllGamesButton_Click(object sender, RoutedEventArgs e) => ShowAllGames();
+
         private void DocsButton_Click(object sender, RoutedEventArgs e) => ShowDocs();
         private void LogoutButton_Click(object sender, RoutedEventArgs e)
         {

@@ -1,11 +1,11 @@
-﻿using System;
+﻿using gamelibrary4.Contracts;
+using gamelibrary4.Services;
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Media;
-using gamelibrary4.Contracts;
-using gamelibrary4.Services;
 
 namespace gamelibrary4.Views
 {
@@ -16,15 +16,25 @@ namespace gamelibrary4.Views
         public FavoritesView()
         {
             InitializeComponent();
-            LoadFavorites();
+            Loaded += (s, e) => LoadFavorites();   // ← перезагружаем при каждом появлении
         }
 
         private void LoadFavorites()
         {
-            var favKeys = UserService.CurrentUser?.FavoriteGames ?? new System.Collections.Generic.List<string>();
+            var user = UserService.CurrentUser;
+            if (user == null) { ShowEmpty(); return; }
+
+            // Защита от null
+            var favKeys = user.FavoriteGames ?? new List<string>();
+
+            // Диагностика в окне Вывод (можно потом убрать)
+            System.Diagnostics.Debug.WriteLine(
+                $"[Favorites] user={user.Login}, favKeys=[{string.Join(",", favKeys)}], " +
+                $"modules=[{string.Join(",", GameRegistry.Modules.Select(m => m.Key))}]");
 
             var items = GameRegistry.Modules
-                .Where(m => favKeys.Contains(m.Key))
+                .Where(m => favKeys.Any(k =>
+                    string.Equals(k, m.Key, StringComparison.OrdinalIgnoreCase)))
                 .Select(m => new FavoriteRow
                 {
                     Key = m.Key,
@@ -34,7 +44,20 @@ namespace gamelibrary4.Views
                 })
                 .ToList();
 
+            System.Diagnostics.Debug.WriteLine($"[Favorites] found {items.Count} items");
+
             FavoritesList.ItemsSource = items;
+
+            bool has = items.Count > 0;
+            EmptyPanel.Visibility = has ? Visibility.Collapsed : Visibility.Visible;
+            FilledPanel.Visibility = has ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        private void ShowEmpty()
+        {
+            FavoritesList.ItemsSource = null;
+            EmptyPanel.Visibility = Visibility.Visible;
+            FilledPanel.Visibility = Visibility.Collapsed;
         }
 
         private void PlayButton_Click(object sender, RoutedEventArgs e)
