@@ -336,8 +336,13 @@ namespace gamelibrary4.Games.Game2048
                         {
                             _isWinShown = true;
                             Services.ScoreService.AddScore("2048", _score, 0, 2048);
-                            MessageBox.Show($"🎉 Вы собрали 2048!\n\nОчки: {_score}",
-                                            "Победа!", MessageBoxButton.OK, MessageBoxImage.Information);
+                            var win = new gamelibrary4.Views.GameResultWindow(
+     "🎉 Вы собрали 2048!",
+     $"Это отличный результат!\nВаши очки: {_score}",
+     true);
+
+                            win.Owner = System.Windows.Window.GetWindow(this);
+                            win.ShowDialog();
                             return;
                         }
             }
@@ -347,8 +352,13 @@ namespace gamelibrary4.Games.Game2048
             {
                 _isGameOver = true;
                 Services.ScoreService.AddScore("2048", _score, 0, MaxTile());
-                MessageBox.Show($"😔 Нет ходов.\n\nОчки: {_score}\nМаксимальная плитка: {MaxTile()}",
-                                "Игра окончена", MessageBoxButton.OK, MessageBoxImage.Warning);
+                var win = new gamelibrary4.Views.GameResultWindow(
+    "😔 Нет ходов",
+    $"Очки: {_score}\nМаксимальная плитка: {MaxTile()}",
+    false);
+
+                win.Owner = System.Windows.Window.GetWindow(this);
+                win.ShowDialog();
             }
         }
 

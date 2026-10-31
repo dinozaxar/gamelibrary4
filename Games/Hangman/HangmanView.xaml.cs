@@ -85,10 +85,19 @@ namespace gamelibrary4.Games.Hangman
             LivesText.Text = MaxMistakes.ToString();
 
             DrawGallows();
-            UpdateKeyboardState();
+            ResetKeyboard();
             UpdateWordDisplay();
         }
 
+        private void ResetKeyboard()
+        {
+            foreach (var btn in FindVisualChildren<Button>(KeyboardPanel))
+            {
+                btn.IsEnabled = true;
+                btn.Background = (Brush)Application.Current.FindResource("OverlayWeakBrush"); // или твой стиль FlatButton
+                btn.Foreground = (Brush)Application.Current.FindResource("TextBrush");
+            }
+        }
         private void RestartButton_Click(object sender, RoutedEventArgs e)
         {
             StartNewWord();
@@ -407,9 +416,14 @@ namespace gamelibrary4.Games.Hangman
                 WinsText.Text = _wins.ToString();
                 Services.ScoreService.AddScore("hangman", _word.Length, 0, _wins);
 
-                MessageBox.Show($"🎉 Вы угадали слово «{_word}»!",
-                                "Победа!", MessageBoxButton.OK, MessageBoxImage.Information);
-                return;
+                var win = new gamelibrary4.Views.GameResultWindow(
+     "🎉 Вы угадали!",
+     $"Слово: «{_word}»\nВаших побед подряд: {_wins}",
+     true);
+
+                win.Owner = System.Windows.Window.GetWindow(this);
+                win.ShowDialog(); return;
+
             }
 
             if (_mistakes >= MaxMistakes)
@@ -421,8 +435,13 @@ namespace gamelibrary4.Games.Hangman
                 var items = _word.Select(c => new WordLetter { Letter = c.ToString() }).ToList();
                 WordPanel.ItemsSource = items;
 
-                MessageBox.Show($"😔 Вы проиграли.\n\nЗагаданное слово: {_word}",
-                                "Игра окончена", MessageBoxButton.OK, MessageBoxImage.Warning);
+                var win = new gamelibrary4.Views.GameResultWindow(
+     "😔 Вы проиграли",
+     $"Загаданное слово: {_word}",
+     false);
+
+                win.Owner = System.Windows.Window.GetWindow(this);
+                win.ShowDialog();
             }
         }
     }

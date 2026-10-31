@@ -20,6 +20,7 @@ namespace gamelibrary4.Games.Sudoku
 
         private int _selX = 0, _selY = 0;
         private bool _isGameOver = false;
+        private int _hintsLeft = 0;
 
         private readonly Button[,] _cells = new Button[N, N];
         private readonly SudokuGenerator _gen = new SudokuGenerator();
@@ -88,6 +89,13 @@ namespace gamelibrary4.Games.Sudoku
         private void StartNewGame()
         {
             var diff = GetSelectedDifficulty();
+            _hintsLeft = diff switch
+            {
+                Difficulty.Easy => 5,
+                Difficulty.Medium => 3,
+                Difficulty.Hard => 1,
+                _ => 3
+            };
 
             GeneratingOverlay.Visibility = Visibility.Visible;
             StatusText.Text = "";
@@ -228,6 +236,11 @@ namespace gamelibrary4.Games.Sudoku
 
         private void HintButton_Click(object sender, RoutedEventArgs e)
         {
+            if (_hintsLeft <= 0)
+            {
+                StatusText.Text = "💡 Подсказки закончились!";
+                return;
+            }
             // Ищем пустую или неправильную клетку и открываем одну случайную
             var candidates = new List<(int x, int y)>();
             for (int y = 0; y < N; y++)
@@ -255,7 +268,8 @@ namespace gamelibrary4.Games.Sudoku
             };
             cell.BeginAnimation(OpacityProperty, fade);
 
-            StatusText.Text = "💡 Подсказка использована";
+            _hintsLeft--;
+            StatusText.Text = $"💡 Подсказка использована. Осталось: {_hintsLeft}";
             RefreshAllCells();
             CheckWin();
         }
@@ -346,8 +360,13 @@ namespace gamelibrary4.Games.Sudoku
             };
             Services.ScoreService.AddScore("sudoku", diffScore, 0, diffScore / 100);
 
-            MessageBox.Show($"🎉 Судоку решено!\n\nСложность: {GetSelectedDifficulty()}\nОчки: {diffScore}",
-                            "Победа!", MessageBoxButton.OK, MessageBoxImage.Information);
+            var win = new gamelibrary4.Views.GameResultWindow(
+     "🎉 Судоку решено!",
+     $"Сложность: {GetSelectedDifficulty()}\nПолучено очков: {diffScore}",
+     true);
+
+            win.Owner = System.Windows.Window.GetWindow(this);
+            win.ShowDialog();
         }
     }
 }

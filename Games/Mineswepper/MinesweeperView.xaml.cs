@@ -8,7 +8,7 @@ using System.Windows.Threading;
 
 namespace gamelibrary4.Games.Minesweeper
 {
-    public partial class MinesweeperView : UserControl
+    public partial class MinesweeperView : UserControl, gamelibrary4.Core.IGameControl
     {
         // ---- Настройки игры ----
         private const int Cols = 10;
@@ -42,6 +42,10 @@ namespace gamelibrary4.Games.Minesweeper
             StartNewGame();
         }
 
+        public void StopGame()
+        {
+            StopTimer();
+        }
         // ================================================================
         //  УПРАВЛЕНИЕ ИГРОЙ
         // ================================================================
@@ -296,9 +300,13 @@ namespace gamelibrary4.Games.Minesweeper
 
             Services.ScoreService.AddScore("minesweeper", 0, _secondsElapsed, 0);
 
-            MessageBox.Show("💥 Бум! Вы наступили на мину.",
-                            "Игра окончена",
-                            MessageBoxButton.OK, MessageBoxImage.Warning);
+            var win = new gamelibrary4.Views.GameResultWindow(
+    "💥 Бум! Вы наступили на мину.",
+    "Попробуйте ещё раз, чтобы побить рекорд.",
+    false); // false = проигрыш
+
+            win.Owner = System.Windows.Window.GetWindow(this);
+            win.ShowDialog();
         }
 
         private void HighlightDeath(int x, int y)
@@ -332,10 +340,14 @@ namespace gamelibrary4.Games.Minesweeper
                 StopTimer();
 
                 Services.ScoreService.AddScore("minesweeper", 100, _secondsElapsed, 15);
-                
-                MessageBox.Show($"🎉 Победа! Время: {TimerText.Text}",
-                                "Ура!",
-                                MessageBoxButton.OK, MessageBoxImage.Information);
+
+                var win = new gamelibrary4.Views.GameResultWindow(
+    "🎉 Победа!",
+    $"Вы разминировали поле!\nВаше время: {TimerText.Text}",
+    true); // true = победа
+
+                win.Owner = System.Windows.Window.GetWindow(this);
+                win.ShowDialog();
             }
         }
 

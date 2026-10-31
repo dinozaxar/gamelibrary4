@@ -9,7 +9,7 @@ using System.Windows.Threading;
 
 namespace gamelibrary4.Games.Snake
 {
-    public partial class SnakeView : UserControl
+    public partial class SnakeView : UserControl, gamelibrary4.Core.IGameControl
     {
         // ---- Настройки поля ----
         private const int Cols = 20;
@@ -45,6 +45,11 @@ namespace gamelibrary4.Games.Snake
             InitializeComponent();
         }
 
+        public void StopGame()
+        {
+            _gameTimer?.Stop();
+            _gameTimer = null;
+        }
         private void SnakeView_Loaded(object sender, RoutedEventArgs e)
         {
             // Фокус, чтобы ловить клавиши
@@ -406,10 +411,10 @@ namespace gamelibrary4.Games.Snake
                 headRect.Fill = (Brush)FindResource("CoralBrush");
 
             Services.ScoreService.AddScore("snake", _score, 0, _snake.Count);
-            
-            MessageBox.Show($"💥 {reason}\n\nВаш счёт: {_score}\nДлина змейки: {_snake.Count}",
-                            "Игра окончена",
-                            MessageBoxButton.OK, MessageBoxImage.Warning);
+
+            var win = new Views.GameResultWindow("Игра окончена", $"{reason}\nСчёт: {_score}", false);
+            win.Owner = Window.GetWindow(this);
+            win.ShowDialog();
         }
 
         private void WinGame()
@@ -419,9 +424,17 @@ namespace gamelibrary4.Games.Snake
 
             Services.ScoreService.AddScore("snake", _score, 0, _snake.Count);
 
-            MessageBox.Show($"🏆 Невероятно! Вы заполнили всё поле!\n\nСчёт: {_score}",
-                            "Победа!",
-                            MessageBoxButton.OK, MessageBoxImage.Information);
+            // БЫЛО:
+            // MessageBox.Show($"🏆 Невероятно! Вы заполнили всё поле!\n\nСчёт: {_score}", "Победа!", MessageBoxButton.OK, MessageBoxImage.Information);
+
+            // СТАЛО:
+            var win = new gamelibrary4.Views.GameResultWindow(
+                "🏆 Невероятно!",
+                $"Вы заполнили всё поле!\nВаш счёт: {_score}",
+                true);
+
+            win.Owner = System.Windows.Window.GetWindow(this);
+            win.ShowDialog();
         }
 
         // ================================================================
