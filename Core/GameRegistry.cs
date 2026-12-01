@@ -94,4 +94,5 @@ namespace gamelibrary4.Contracts
         public static IGameModule Find(string key)
             => Modules.FirstOrDefault(m => m.Key == key);
     }
+
 }

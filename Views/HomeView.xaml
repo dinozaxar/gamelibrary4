@@ -74,13 +74,17 @@
                                Margin="0,4,0,0"
                                HorizontalAlignment="Center"/>
                     <Button x:Name="PlayButton" Content="Играть ▶"
-                            Margin="0,14,0,0"
-                            Padding="18,8"
-                            FontSize="13"
-                            Foreground="White"
-                            Background="{DynamicResource AccentBrush}"
-                            BorderThickness="0"
-                            Cursor="Hand">
+        Width="90"
+        MinWidth="60"
+        MaxWidth="130"
+        HorizontalAlignment="Center"
+        Margin="0,14,0,0"
+        Padding="18,8"
+        FontSize="13"
+        Foreground="White"
+        Background="{DynamicResource AccentBrush}"
+        BorderThickness="0"
+        Cursor="Hand">
                         <Button.Resources>
                             <Style TargetType="Button">
                                 <Setter Property="Template">

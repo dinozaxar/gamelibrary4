@@ -8,6 +8,6 @@ namespace gamelibrary4.Core
 {
     public interface IGameControl
     {
-        void StopGame();
+        void StopGame();            // остановка таймеров/сетевых потоков
     }
 }
