@@ -10,6 +10,10 @@ namespace gamelibrary4
         {
             base.OnStartup(e);
 
+            SettingsService.Load();          // или как у вас называется
+            ThemeService.InitializeFromSettings();
+            LocalizationService.InitializeFromSettings();   // ← ДОБАВИТЬ
+
             if (!LicenseService.CheckAppIntegrity())
             {
                 MessageBox.Show("Файлы приложения повреждены или изменены.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);

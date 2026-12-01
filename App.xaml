@@ -5,7 +5,11 @@
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
+                <!-- Тема -->
                 <ResourceDictionary Source="Styles/Colors.Dark.xaml"/>
+                <!-- Язык по умолчанию (при старте перезапишется из настроек) -->
+                <ResourceDictionary Source="Styles/Strings.ru.xaml"/>
+                <!-- Остальные ваши словари (кнопки, стили и т.д.) -->
                 <ResourceDictionary Source="Styles/Theme.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>

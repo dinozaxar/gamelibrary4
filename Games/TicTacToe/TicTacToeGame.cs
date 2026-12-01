@@ -1,63 +1,83 @@
-﻿namespace gamelibrary4.Games.TicTacToe
+﻿using System;
+
+namespace gamelibrary4.Games.TicTacToe
 {
     /// <summary>
-    /// Логика крестиков-ноликов 3×3. Никакого UI, никакой сети.
-    /// Доска: массив 9 символов. ' ' = пусто, 'X' / 'O' = занято.
+    /// Логика крестиков-ноликов N×N. Никакого UI, никакой сети.
+    /// Доска: массив N*N символов. ' ' = пусто, 'X' / 'O' = занято.
+    /// Победа — WinLength в ряд по горизонтали/вертикали/диагоналям.
     /// </summary>
     public class TicTacToeGame
     {
-        private readonly char[] _cells = new char[9];
+        private char[] _cells = Array.Empty<char>();
 
-        public TicTacToeGame()
+        public int Size { get; private set; }
+        public int WinLength { get; private set; }
+
+        public TicTacToeGame(int size = 3, int winLength = 3)
         {
-            for (int i = 0; i < 9; i++) _cells[i] = ' ';
+            Reset(size, winLength);
         }
 
-        public char this[int x, int y] => _cells[y * 3 + x];
+        public char this[int x, int y] => _cells[y * Size + x];
 
-        public void Set(int x, int y, char value) => _cells[y * 3 + x] = value;
+        public void Set(int x, int y, char value) => _cells[y * Size + x] = value;
 
-        public bool IsEmpty(int x, int y) => _cells[y * 3 + x] == ' ';
+        public bool IsEmpty(int x, int y) => _cells[y * Size + x] == ' ';
 
-        public void Reset()
+        /// <summary>Очистить доску (с сохранением размера).</summary>
+        public void Reset() => Reset(Size, WinLength);
+
+        public void Reset(int size, int winLength)
         {
-            for (int i = 0; i < 9; i++) _cells[i] = ' ';
+            Size = size;
+            WinLength = winLength;
+            _cells = new char[size * size];
+            for (int i = 0; i < _cells.Length; i++) _cells[i] = ' ';
         }
 
         /// <summary>Проверка победы. Возвращает 'X', 'O', 'D' (ничья) или ' ' (игра идёт).</summary>
         public char CheckResult()
         {
-            int[,] lines = new int[,]
-            {
-                {0,1,2}, {3,4,5}, {6,7,8},   // строки
-                {0,3,6}, {1,4,7}, {2,5,8},   // столбцы
-                {0,4,8}, {2,4,6}             // диагонали
-            };
+            // проходим по всем клеткам и проверяем 4 направления из каждой
+            int[] dr = { 0, 1, 1, 1 };
+            int[] dc = { 1, 0, 1, -1 };
 
-            for (int i = 0; i < lines.GetLength(0); i++)
+            for (int r = 0; r < Size; r++)
             {
-                char a = _cells[lines[i, 0]];
-                char b = _cells[lines[i, 1]];
-                char c = _cells[lines[i, 2]];
-                if (a != ' ' && a == b && b == c) return a;
+                for (int c = 0; c < Size; c++)
+                {
+                    char p = _cells[r * Size + c];
+                    if (p == ' ') continue;
+
+                    for (int dir = 0; dir < 4; dir++)
+                    {
+                        int count = 1;
+                        for (int step = 1; step < WinLength; step++)
+                        {
+                            int nr = r + dr[dir] * step;
+                            int nc = c + dc[dir] * step;
+                            if (nr < 0 || nr >= Size || nc < 0 || nc >= Size) break;
+                            if (_cells[nr * Size + nc] != p) break;
+                            count++;
+                        }
+                        if (count >= WinLength) return p;
+                    }
+                }
             }
 
-            foreach (var c in _cells)
-                if (c == ' ') return ' ';
+            foreach (var ch in _cells)
+                if (ch == ' ') return ' ';
 
-            return 'D'; // ничья
+            return 'D';
         }
 
-        public string Serialize()
-        {
-            var arr = new char[9];
-            for (int i = 0; i < 9; i++) arr[i] = _cells[i] == ' ' ? '.' : _cells[i];
-            return new string(arr);
-        }
+        public string Serialize() => new string(Array.ConvertAll(_cells, ch => ch == ' ' ? '.' : ch));
 
         public void Deserialize(string s)
         {
-            for (int i = 0; i < 9 && i < s.Length; i++)
+            int len = Math.Min(_cells.Length, s.Length);
+            for (int i = 0; i < len; i++)
                 _cells[i] = s[i] == '.' ? ' ' : s[i];
         }
     }

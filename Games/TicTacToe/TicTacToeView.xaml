@@ -21,45 +21,58 @@
                     <TextBlock Text="❌⭕" FontSize="42" HorizontalAlignment="Center"/>
                     <TextBlock Text="Крестики-нолики"
                                FontSize="22" FontWeight="Bold"
-                               Foreground="{StaticResource TextBrush}"
+                               Foreground="{DynamicResource TextBrush}"
                                HorizontalAlignment="Center"
                                Margin="0,10,0,0"/>
                     <TextBlock Text="Игра по локальной сети"
                                FontSize="13"
-                               Foreground="{StaticResource MutedTextBrush}"
+                               Foreground="{DynamicResource MutedTextBrush}"
                                HorizontalAlignment="Center"
                                Margin="0,4,0,24"/>
 
+                    <!-- Выбор размера поля -->
+                    <TextBlock Text="Размер поля" FontSize="12"
+                               Foreground="{DynamicResource MutedTextBrush}"
+                               Margin="4,0,0,6"/>
+                    <StackPanel Orientation="Horizontal" Margin="4,0,0,16">
+                        <RadioButton x:Name="Size3" Content="3×3" IsChecked="True"
+                                     Foreground="{DynamicResource TextBrush}" Margin="0,0,16,0"/>
+                        <RadioButton x:Name="Size4" Content="4×4"
+                                     Foreground="{DynamicResource TextBrush}" Margin="0,0,16,0"/>
+                        <RadioButton x:Name="Size5" Content="5×5"
+                                     Foreground="{DynamicResource TextBrush}"/>
+                    </StackPanel>
+
                     <!-- Создать комнату -->
                     <Button Content="🏠  Создать комнату"
-                            Style="{StaticResource PrimaryButton}"
+                            Style="{DynamicResource PrimaryButton}"
                             Padding="16,12"
                             Margin="0,0,0,10"
                             Click="HostButton_Click"/>
 
                     <!-- Присоединиться -->
                     <TextBlock Text="IP-адрес хоста" FontSize="12"
-                               Foreground="{StaticResource MutedTextBrush}"
+                               Foreground="{DynamicResource MutedTextBrush}"
                                Margin="4,16,0,6"/>
                     <Border Background="#33FFFFFF" CornerRadius="12" Padding="12,2" Margin="0,0,0,10">
                         <TextBox x:Name="HostIpBox"
                                  Text="127.0.0.1"
                                  Background="Transparent"
                                  BorderThickness="0"
-                                 Foreground="{StaticResource TextBrush}"
-                                 CaretBrush="{StaticResource CoralBrush}"
+                                 Foreground="{DynamicResource TextBrush}"
+                                 CaretBrush="{DynamicResource CoralBrush}"
                                  FontSize="15"
                                  Padding="4,10"/>
                     </Border>
 
                     <Button Content="🔗  Подключиться"
-                            Style="{StaticResource FlatButton}"
+                            Style="{DynamicResource FlatButton}"
                             Padding="16,12"
                             Click="JoinButton_Click"/>
 
                     <!-- Ошибка -->
                     <TextBlock x:Name="LobbyErrorText"
-                               Foreground="{StaticResource CoralBrush}"
+                               Foreground="{DynamicResource CoralBrush}"
                                FontSize="12"
                                Margin="4,14,4,0"
                                TextWrapping="Wrap"
@@ -87,24 +100,34 @@
                 <Grid>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <TextBlock Text="🎮" FontSize="18" Margin="0,0,8,0"/>
+                        <!-- RoleText вернули на место -->
                         <TextBlock x:Name="RoleText" Text="Хост"
                                    FontSize="13"
-                                   Foreground="{StaticResource MutedTextBrush}"
+                                   Foreground="{DynamicResource MutedTextBrush}"
                                    VerticalAlignment="Center"/>
                     </StackPanel>
 
                     <TextBlock x:Name="StatusText"
                                Text="Ход: X"
                                FontSize="18" FontWeight="Bold"
-                               Foreground="{StaticResource CoralBrush}"
+                               Foreground="{DynamicResource CoralBrush}"
                                HorizontalAlignment="Center"
                                VerticalAlignment="Center"/>
 
-                    <Button Content="🚪  Покинуть"
-                            Style="{StaticResource FlatButton}"
-                            HorizontalAlignment="Right"
-                            Padding="12,6"
-                            Click="LeaveButton_Click"/>
+                    <!-- Кнопки справа: Реванш + Покинуть -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button x:Name="RematchButton"
+                                Content="🔁  Реванш"
+                                Style="{DynamicResource FlatButton}"
+                                Padding="12,6"
+                                Margin="0,0,8,0"
+                                Visibility="Collapsed"
+                                Click="RematchButton_Click"/>
+                        <Button Content="🚪  Покинуть"
+                                Style="{DynamicResource FlatButton}"
+                                Padding="12,6"
+                                Click="LeaveButton_Click"/>
+                    </StackPanel>
                 </Grid>
             </Border>
 
@@ -131,7 +154,7 @@
                 <TextBlock x:Name="InfoText"
                            Text="Ваш ход"
                            FontSize="13"
-                           Foreground="{StaticResource MutedTextBrush}"
+                           Foreground="{DynamicResource MutedTextBrush}"
                            HorizontalAlignment="Center"/>
             </Border>
         </Grid>

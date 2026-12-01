@@ -33,19 +33,19 @@
                 <TextBlock Text="🎮" FontSize="42" HorizontalAlignment="Center"/>
                 <TextBlock Text="Мини-Игры"
                            FontSize="26" FontWeight="Bold"
-                           Foreground="{StaticResource TextBrush}"
+                           Foreground="{DynamicResource TextBrush}"
                            HorizontalAlignment="Center"
                            Margin="0,10,0,0"/>
                 <TextBlock x:Name="SubtitleText"
                            Text="Войдите, чтобы продолжить"
                            FontSize="13"
-                           Foreground="{StaticResource MutedTextBrush}"
+                           Foreground="{DynamicResource MutedTextBrush}"
                            HorizontalAlignment="Center"
                            Margin="0,6,0,28"/>
 
                 <!-- Логин -->
                 <TextBlock Text="Логин" FontSize="12"
-                           Foreground="{StaticResource MutedTextBrush}"
+                           Foreground="{DynamicResource MutedTextBrush}"
                            Margin="4,0,0,6"/>
                 <Border Background="{DynamicResource OverlayWeakBrush}" CornerRadius="12" Padding="12,2" Margin="0,0,0,14">
                     <TextBox x:Name="LoginBox"
@@ -53,28 +53,28 @@
                              Background="Transparent"
                              BorderThickness="0"
                              Foreground="{DynamicResource TextBrush}"
-                             CaretBrush="{StaticResource CoralBrush}"
+                             CaretBrush="{DynamicResource CoralBrush}"
                              FontSize="15"
                              Padding="4,10"/>
                 </Border>
 
                 <!-- Пароль -->
                 <TextBlock Text="Пароль" FontSize="12"
-                           Foreground="{StaticResource MutedTextBrush}"
+                           Foreground="{DynamicResource MutedTextBrush}"
                            Margin="4,0,0,6"/>
                 <Border Background="{DynamicResource OverlayWeakBrush}" CornerRadius="12" Padding="12,2" Margin="0,0,0,10">
                     <PasswordBox x:Name="PasswordBox"
                                  Background="Transparent"
                                  BorderThickness="0"
                                  Foreground="{DynamicResource TextBrush}"
-                                 CaretBrush="{StaticResource CoralBrush}"
+                                 CaretBrush="{DynamicResource CoralBrush}"
                                  FontSize="15"
                                  Padding="4,10"/>
                 </Border>
 
                 <!-- Ошибка -->
                 <TextBlock x:Name="ErrorText"
-                           Foreground="{StaticResource CoralBrush}"
+                           Foreground="{DynamicResource CoralBrush}"
                            FontSize="12"
                            TextWrapping="Wrap"
                            Margin="4,4,4,10"
@@ -83,7 +83,7 @@
                 <!-- Кнопка войти -->
                 <Button x:Name="LoginButton"
                         Content="Войти"
-                        Style="{StaticResource PrimaryButton}"
+                        Style="{DynamicResource PrimaryButton}"
                         Padding="20,12"
                         FontSize="14"
                         Margin="0,6,0,0"
@@ -94,14 +94,14 @@
                     <Rectangle Height="1" Fill="#33FFFFFF" VerticalAlignment="Center"/>
                     <Border Background="#662D142C" Padding="10,0" HorizontalAlignment="Center">
                         <TextBlock Text="или" FontSize="11"
-                                   Foreground="{StaticResource MutedTextBrush}"/>
+                                   Foreground="{DynamicResource MutedTextBrush}"/>
                     </Border>
                 </Grid>
 
                 <!-- Регистрация -->
                 <Button x:Name="RegisterButton"
                         Content="Создать аккаунт"
-                        Style="{StaticResource FlatButton}"
+                        Style="{DynamicResource FlatButton}"
                         Padding="20,12"
                         FontSize="14"
                         Click="RegisterButton_Click"/>

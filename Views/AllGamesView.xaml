@@ -111,7 +111,7 @@
                                             Width="44" Height="44"
                                             FontSize="20"
                                             Margin="0,0,10,0"
-                                            Style="{StaticResource FlatButton}"
+                                            Style="{DynamicResource FlatButton}"
                                             Padding="0"
                                             Foreground="{Binding StarColor}"
                                             Click="StarButton_Click"
@@ -119,7 +119,7 @@
 
                                     <Button Content="Играть ▶"
                                             Tag="{Binding Key}"
-                                            Style="{StaticResource PrimaryButton}"
+                                            Style="{DynamicResource PrimaryButton}"
                                             Padding="20,10"
                                             Click="PlayButton_Click"/>
                                 </StackPanel>

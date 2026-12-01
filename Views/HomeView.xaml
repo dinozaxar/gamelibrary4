@@ -18,11 +18,11 @@
 
         <!-- Заголовок -->
         <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,20,0,10">
-            <TextBlock Text="Выбери игру"
+            <TextBlock Text="{DynamicResource Home_Title}"
                    FontSize="26" FontWeight="Bold"
                    Foreground="{DynamicResource TextBrush}"
                    HorizontalAlignment="Center"/>
-            <TextBlock Text="Быстро переключи мозг на пару минут"
+            <TextBlock Text="{DynamicResource Home_Subtitle}"
                    FontSize="13"
                    Foreground="{DynamicResource MutedTextBrush}"
                    Margin="0,6,0,0"

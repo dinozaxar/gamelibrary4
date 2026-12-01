@@ -32,10 +32,10 @@
                     <TextBlock Text="💣" FontSize="20" Margin="0,0,8,0" VerticalAlignment="Center"/>
                     <TextBlock x:Name="MinesLeftText" Text="15"
                                FontSize="20" FontWeight="Bold"
-                               Foreground="{StaticResource CoralBrush}"
+                               Foreground="{DynamicResource CoralBrush}"
                                VerticalAlignment="Center"/>
                     <TextBlock Text=" / 15" FontSize="13"
-                               Foreground="{StaticResource MutedTextBrush}"
+                               Foreground="{DynamicResource MutedTextBrush}"
                                VerticalAlignment="Center" Margin="4,0,0,0"/>
                 </StackPanel>
 
@@ -43,7 +43,7 @@
                 <Button Grid.Column="1"
                         x:Name="RestartButton"
                         Content="🔄  Заново"
-                        Style="{StaticResource PrimaryButton}"
+                        Style="{DynamicResource PrimaryButton}"
                         Click="RestartButton_Click"/>
 
                 <!-- Таймер -->
@@ -52,7 +52,7 @@
                     <TextBlock Text="⏱" FontSize="18" Margin="0,0,8,0" VerticalAlignment="Center"/>
                     <TextBlock x:Name="TimerText" Text="00:00"
                                FontSize="20" FontWeight="Bold"
-                               Foreground="{StaticResource CoralBrush}"
+                               Foreground="{DynamicResource CoralBrush}"
                                VerticalAlignment="Center"/>
                 </StackPanel>
             </Grid>

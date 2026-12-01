@@ -2,28 +2,23 @@
 
 namespace gamelibrary4.Games.TicTacToe.Network
 {
-    /// <summary>
-    /// Сообщение между хостом и гостем. Одно поле Type + data.
-    /// </summary>
     public class NetworkMessage
     {
         public string Type { get; set; } = "";
 
-        // Общие данные
         public int X { get; set; } = -1;
         public int Y { get; set; } = -1;
 
-        // Состояние поля (передаётся как строка вида "XO..X....")
         public string Board { get; set; } = "";
-
-        // Чей ход: "X" или "O"
         public string Turn { get; set; } = "";
-
-        // Результат: "", "X", "O", "draw"
         public string Result { get; set; } = "";
-
-        // Текст (для чата/системных сообщений)
         public string Text { get; set; } = "";
+
+        // ↓ НОВОЕ: размер поля (3/4/5). Используется в handshake и rematch.
+        public int BoardSize { get; set; } = 3;
+
+        // ↓ НОВОЕ: кто начинает следующую партию ("X" или "O"). Для реванша.
+        public string FirstTurn { get; set; } = "";
 
         public string ToJson() => JsonSerializer.Serialize(this);
 

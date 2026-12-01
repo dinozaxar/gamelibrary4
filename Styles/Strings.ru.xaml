@@ -1,0 +1,30 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Главное меню -->
+    <sys:String x:Key="Menu_Home">Главная</sys:String>
+    <sys:String x:Key="Menu_AllGames">Все игры</sys:String>
+    <sys:String x:Key="Menu_Favorites">Избранное</sys:String>
+    <sys:String x:Key="Menu_Settings">Настройки</sys:String>
+
+    <!-- Главный экран -->
+    <sys:String x:Key="Home_Title">Выбери игру</sys:String>
+    <sys:String x:Key="Home_Subtitle">Быстро переключи мозг на пару минут</sys:String>
+
+    <!-- Общие кнопки -->
+    <sys:String x:Key="Btn_Play">Играть</sys:String>
+    <sys:String x:Key="Btn_Back">Назад</sys:String>
+    <sys:String x:Key="Btn_Exit">Выход</sys:String>
+    <sys:String x:Key="Btn_NewGame">Новая игра</sys:String>
+
+    <!-- Настройки -->
+    <sys:String x:Key="Settings_Title">Настройки</sys:String>
+    <sys:String x:Key="Settings_Theme">Тема оформления</sys:String>
+    <sys:String x:Key="Settings_Language">Язык / Language</sys:String>
+    <sys:String x:Key="Settings_Volume">Громкость музыки</sys:String>
+    <sys:String x:Key="Settings_Shuffle">Перемешивать треки</sys:String>
+    <sys:String x:Key="Settings_OpenPlugins">Открыть папку плагинов</sys:String>
+    <sys:String x:Key="Settings_OpenData">Открыть папку данных</sys:String>
+
+</ResourceDictionary>

@@ -38,6 +38,7 @@ namespace gamelibrary4
             };
             ContentHost.Content = login;
         }
+
         private void CloseCurrentGame()
         {
             if (ContentHost.Content is gamelibrary4.Core.IGameControl game)
@@ -45,7 +46,7 @@ namespace gamelibrary4
                 game.StopGame();
             }
 
-            // На всякий случай для крестиков-ноликов (если используешь старый метод)
+            // На всякий случай для крестиков-ноликов (если используется старый метод)
             if (ContentHost.Content is Games.TicTacToe.TicTacToeView ttt)
             {
                 ttt.Shutdown();
@@ -65,6 +66,7 @@ namespace gamelibrary4
                 else if (currentContent is RecordsView) ShowRecords();
                 else if (currentContent is ProfileView) ShowProfile();
                 else if (currentContent is DocsView) ShowDocs();
+                else if (currentContent is SettingsView) ShowSettings(); // Добавлено!
                 else
                 {
                     // Если открыта игра — лучше выйти на главную,
@@ -73,65 +75,29 @@ namespace gamelibrary4
                 }
             }
         }
+
         private void ShowHome()
         {
-			CloseCurrentGame();
-			var home = new HomeView();
+            CloseCurrentGame();
+            var home = new HomeView();
             home.GameRequested += OnGameRequested;
             ContentHost.Content = home;
         }
 
         private void ShowFavorites()
         {
-			CloseCurrentGame();
-			var fav = new FavoritesView();
+            CloseCurrentGame();
+            var fav = new FavoritesView();
             fav.GameRequested += OnGameRequested;
             ContentHost.Content = fav;
         }
 
         private void ShowRecords()
         {
-			CloseCurrentGame();
-			ContentHost.Content = new RecordsView();
+            CloseCurrentGame();
+            ContentHost.Content = new RecordsView();
         }
 
-		// ============================================================
-		//  ЗАПУСК ИГРЫ ПО КЛЮЧУ
-		// ============================================================
-		private void OnGameRequested(string key)
-		{
-			// Если предыдущий экран — TicTacToeView, вежливо закрываем сеть
-			if (ContentHost.Content is Games.TicTacToe.TicTacToeView oldTtt)
-				oldTtt.Shutdown();
-
-			var module = GameRegistry.Find(key);
-			if (module == null)
-			{
-				MessageBox.Show($"Игра «{key}» не найдена.", "Ошибка",
-								MessageBoxButton.OK, MessageBoxImage.Warning);
-				return;
-			}
-			ContentHost.Content = module.CreateView();
-		}
-
-		// ============================================================
-		//  КНОПКИ МЕНЮ
-		// ============================================================
-		private void HomeButton_Click(object sender, RoutedEventArgs e) => ShowHome();
-        private void FavoritesButton_Click(object sender, RoutedEventArgs e) => ShowFavorites();
-        private void RecordsButton_Click(object sender, RoutedEventArgs e) => ShowRecords();
-        private void ThemeButton_Click(object sender, RoutedEventArgs e)
-        {
-            Services.ThemeService.Toggle();
-            UpdateThemeIcon();
-        }
-
-        private void UpdateThemeIcon()
-        {
-            ThemeButton.Content = Services.ThemeService.Current == Services.AppTheme.Dark
-                ? "🌙"
-                : "☀";
-        }
         private void ShowDocs()
         {
             CloseCurrentGame();
@@ -146,23 +112,10 @@ namespace gamelibrary4
             ContentHost.Content = view;
         }
 
-        private void AllGamesButton_Click(object sender, RoutedEventArgs e) => ShowAllGames();
-
-        private void DocsButton_Click(object sender, RoutedEventArgs e) => ShowDocs();
-        private void LogoutButton_Click(object sender, RoutedEventArgs e)
-        {
-            UserService.Logout();
-            ShowLogin();
-        }
-        private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
-        {
-            // Сохраняем позицию трека и громкость
-            Services.MusicService.SaveState();
-        }
         private void ShowProfile()
         {
-			CloseCurrentGame();
-			var profile = new ProfileView();
+            CloseCurrentGame();
+            var profile = new ProfileView();
             profile.LoginChanged += () =>
             {
                 // Обновить ник в верхнем меню
@@ -171,7 +124,70 @@ namespace gamelibrary4
             };
             ContentHost.Content = profile;
         }
+
+        // ДОБАВЛЕНО: Метод показа настроек
+        private void ShowSettings()
+        {
+            CloseCurrentGame();
+            ContentHost.Content = new SettingsView();
+        }
+
+        // ============================================================
+        //  ЗАПУСК ИГРЫ ПО КЛЮЧУ
+        // ============================================================
+        private void OnGameRequested(string key)
+        {
+            // Если предыдущий экран — TicTacToeView, вежливо закрываем сеть
+            if (ContentHost.Content is Games.TicTacToe.TicTacToeView oldTtt)
+                oldTtt.Shutdown();
+
+            var module = GameRegistry.Find(key);
+            if (module == null)
+            {
+                MessageBox.Show($"Игра «{key}» не найдена.", "Ошибка",
+                                MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            ContentHost.Content = module.CreateView();
+        }
+
+        // ============================================================
+        //  КНОПКИ МЕНЮ
+        // ============================================================
+        private void HomeButton_Click(object sender, RoutedEventArgs e) => ShowHome();
+        private void FavoritesButton_Click(object sender, RoutedEventArgs e) => ShowFavorites();
+        private void RecordsButton_Click(object sender, RoutedEventArgs e) => ShowRecords();
+        private void AllGamesButton_Click(object sender, RoutedEventArgs e) => ShowAllGames();
+        private void DocsButton_Click(object sender, RoutedEventArgs e) => ShowDocs();
         private void ProfileButton_Click(object sender, RoutedEventArgs e) => ShowProfile();
+
+        // ИСПРАВЛЕНО: Теперь кнопка Настройки работает!
+        private void Settings_Click(object sender, RoutedEventArgs e) => ShowSettings();
+
+        private void ThemeButton_Click(object sender, RoutedEventArgs e)
+        {
+            Services.ThemeService.Toggle();
+            UpdateThemeIcon();
+        }
+
+        private void UpdateThemeIcon()
+        {
+            ThemeButton.Content = Services.ThemeService.Current == Services.AppTheme.Dark
+                ? "🌙"
+                : "☀";
+        }
+
+        private void LogoutButton_Click(object sender, RoutedEventArgs e)
+        {
+            UserService.Logout();
+            ShowLogin();
+        }
+
+        private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            // Сохраняем позицию трека и громкость
+            Services.MusicService.SaveState();
+        }
 
         private void RefreshAvatar()
         {
@@ -207,9 +223,5 @@ namespace gamelibrary4
                 MiniAvatarPlaceholder.Visibility = Visibility.Visible;
             }
         }
-
-
     }
-
-
 }

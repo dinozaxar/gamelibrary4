@@ -68,7 +68,7 @@
                                Margin="0,4,0,0"/>
 
                     <Button Content="🖼  Загрузить аватар"
-                            Style="{StaticResource PrimaryButton}"
+                            Style="{DynamicResource PrimaryButton}"
                             Padding="16,10"
                             Margin="0,18,0,0"
                             Click="UploadAvatarButton_Click"/>
@@ -159,7 +159,7 @@
                                        Visibility="Collapsed"/>
 
                             <Button Content="Сохранить логин"
-                                    Style="{StaticResource PrimaryButton}"
+                                    Style="{DynamicResource PrimaryButton}"
                                     Padding="16,10"
                                     Margin="0,16,0,0"
                                     HorizontalAlignment="Left"
@@ -236,7 +236,7 @@
                                        Visibility="Collapsed"/>
 
                             <Button Content="Сохранить пароль"
-                                    Style="{StaticResource PrimaryButton}"
+                                    Style="{DynamicResource PrimaryButton}"
                                     Padding="16,10"
                                     Margin="0,16,0,0"
                                     HorizontalAlignment="Left"

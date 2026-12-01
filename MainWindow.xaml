@@ -17,79 +17,81 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Верхнее меню (без изменений) -->
+        <!-- Верхнее меню -->
         <Border Grid.Row="0" Padding="24,14" Background="{DynamicResource SurfaceSoftBrush}">
             <Grid>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="🎮" FontSize="22" VerticalAlignment="Center" Margin="0,0,10,0"/>
                     <TextBlock Text="Мини-Игры" FontSize="20" FontWeight="Bold"
-                               Foreground="{StaticResource TextBrush}" VerticalAlignment="Center"/>
+                               Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center"/>
                 </StackPanel>
 
                 <StackPanel x:Name="MainMenuPanel"
                             Orientation="Horizontal"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center">
-                    <Button x:Name="HomeButton" Content="Главная"
-                            Style="{StaticResource MenuButton}"
+                    <Button x:Name="HomeButton" Content="{DynamicResource Menu_Home}"
+                            Style="{DynamicResource MenuButton}"
                             Click="HomeButton_Click"/>
-                    <Button x:Name="FavoritesButton" Content="⭐ Избранное"
-                            Style="{StaticResource MenuButton}"
+                    <Button x:Name="FavoritesButton" Content="{DynamicResource Menu_Favorites}"
+                            Style="{DynamicResource MenuButton}"
                             Click="FavoritesButton_Click"/>
                     <Button x:Name="DocsButton" Content="📖 Документация"
-                            Style="{StaticResource MenuButton}"
+                            Style="{DynamicResource MenuButton}"
                             Click="DocsButton_Click"/>
                     <Button x:Name="RecordsButton" Content="Рекорды"
-                            Style="{StaticResource MenuButton}"
+                            Style="{DynamicResource MenuButton}"
                             Click="RecordsButton_Click"/>
-                    <Button x:Name="AllGamesButton" Content="Все игры"
-                            Style="{StaticResource MenuButton}"
+                    <Button x:Name="AllGamesButton" Content="{DynamicResource Menu_AllGames}"
+                            Style="{DynamicResource MenuButton}"
                             Click="AllGamesButton_Click"/>
-                    <Button Content="Настройки" Style="{StaticResource MenuButton}"/>
+                    <Button x:Name="SettingsButton" Content="{DynamicResource Menu_Settings}" 
+                            Style="{DynamicResource MenuButton}"
+                            Click="Settings_Click"/>
                 </StackPanel>
 
                 <StackPanel x:Name="UserPanel"
-            Orientation="Horizontal"
-            HorizontalAlignment="Right"
-            VerticalAlignment="Center"
-            Visibility="Collapsed">
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Visibility="Collapsed">
 
                     <!-- Кнопка-профиль с аватаркой -->
                     <Button x:Name="ProfileButton"
-            Style="{StaticResource FlatButton}"
-            Padding="8,4"
-            Margin="0,0,8,0"
-            Click="ProfileButton_Click"
-            ToolTip="Открыть профиль">
+                            Style="{DynamicResource FlatButton}"
+                            Padding="8,4"
+                            Margin="0,0,8,0"
+                            Click="ProfileButton_Click"
+                            ToolTip="Открыть профиль">
                         <StackPanel Orientation="Horizontal">
                             <!-- Мини-аватарка -->
                             <Grid Width="28" Height="28" Margin="0,0,8,0">
                                 <Ellipse x:Name="MiniAvatarEllipse"
-                         Fill="{DynamicResource OverlayWeakBrush}"
-                         Stroke="{StaticResource CoralBrush}"
-                         StrokeThickness="1"/>
+                                         Fill="{DynamicResource OverlayWeakBrush}"
+                                         Stroke="{DynamicResource CoralBrush}"
+                                         StrokeThickness="1"/>
                                 <TextBlock x:Name="MiniAvatarPlaceholder"
-                           Text="👤" FontSize="14"
-                           HorizontalAlignment="Center"
-                           VerticalAlignment="Center"/>
+                                           Text="👤" FontSize="14"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
                             </Grid>
                             <TextBlock x:Name="CurrentUserText" Text="—"
-                       FontSize="13"
-                       Foreground="{StaticResource TextBrush}"
-                       VerticalAlignment="Center"/>
+                                       FontSize="13"
+                                       Foreground="{DynamicResource TextBrush}"
+                                       VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
                     <Button x:Name="ThemeButton"
-                        Content="🌙"
-                        Style="{StaticResource FlatButton}"
-                        Padding="10,6"
-                        Margin="0,0,8,0"
-                        Click="ThemeButton_Click"
-                        ToolTip="Переключить тему"/>
+                            Content="🌙"
+                            Style="{DynamicResource FlatButton}"
+                            Padding="10,6"
+                            Margin="0,0,8,0"
+                            Click="ThemeButton_Click"
+                            ToolTip="Переключить тему"/>
                     <Button Content="Выйти"
-            Style="{StaticResource FlatButton}"
-            Padding="12,6"
-            Click="LogoutButton_Click"/>
+                            Style="{DynamicResource FlatButton}"
+                            Padding="12,6"
+                            Click="LogoutButton_Click"/>
                 </StackPanel>
             </Grid>
         </Border>

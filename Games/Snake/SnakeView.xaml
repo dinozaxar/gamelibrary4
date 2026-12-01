@@ -37,11 +37,11 @@
                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="🍎" FontSize="18" Margin="0,0,8,0" VerticalAlignment="Center"/>
                     <TextBlock Text="Очки:" FontSize="13"
-                               Foreground="{StaticResource MutedTextBrush}"
+                               Foreground="{DynamicResource MutedTextBrush}"
                                VerticalAlignment="Center" Margin="0,0,6,0"/>
                     <TextBlock x:Name="ScoreText" Text="0"
                                FontSize="20" FontWeight="Bold"
-                               Foreground="{StaticResource CoralBrush}"
+                               Foreground="{DynamicResource CoralBrush}"
                                VerticalAlignment="Center"/>
                 </StackPanel>
 
@@ -49,11 +49,11 @@
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="🐍" FontSize="18" Margin="0,0,8,0" VerticalAlignment="Center"/>
                     <TextBlock Text="Длина:" FontSize="13"
-                               Foreground="{StaticResource MutedTextBrush}"
+                               Foreground="{DynamicResource MutedTextBrush}"
                                VerticalAlignment="Center" Margin="0,0,6,0"/>
                     <TextBlock x:Name="LengthText" Text="3"
                                FontSize="20" FontWeight="Bold"
-                               Foreground="{StaticResource CoralBrush}"
+                               Foreground="{DynamicResource CoralBrush}"
                                VerticalAlignment="Center"/>
                 </StackPanel>
 
@@ -61,11 +61,11 @@
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="🏆" FontSize="18" Margin="0,0,8,0" VerticalAlignment="Center"/>
                     <TextBlock Text="Рекорд:" FontSize="13"
-                               Foreground="{StaticResource MutedTextBrush}"
+                               Foreground="{DynamicResource MutedTextBrush}"
                                VerticalAlignment="Center" Margin="0,0,6,0"/>
                     <TextBlock x:Name="BestText" Text="0"
                                FontSize="20" FontWeight="Bold"
-                               Foreground="{StaticResource CoralBrush}"
+                               Foreground="{DynamicResource CoralBrush}"
                                VerticalAlignment="Center"/>
                 </StackPanel>
 
@@ -74,11 +74,11 @@
                             HorizontalAlignment="Right" VerticalAlignment="Center">
                     <TextBlock Text="⚡" FontSize="18" Margin="0,0,8,0" VerticalAlignment="Center"/>
                     <TextBlock Text="Скорость:" FontSize="13"
-                               Foreground="{StaticResource MutedTextBrush}"
+                               Foreground="{DynamicResource MutedTextBrush}"
                                VerticalAlignment="Center" Margin="0,0,6,0"/>
                     <TextBlock x:Name="SpeedText" Text="1"
                                FontSize="20" FontWeight="Bold"
-                               Foreground="{StaticResource CoralBrush}"
+                               Foreground="{DynamicResource CoralBrush}"
                                VerticalAlignment="Center"/>
                 </StackPanel>
             </Grid>
@@ -113,17 +113,17 @@
             <Grid>
                 <TextBlock Text="Управление: ↑ ↓ ← → или W A S D  •  Пробел — пауза"
                            FontSize="12"
-                           Foreground="{StaticResource MutedTextBrush}"
+                           Foreground="{DynamicResource MutedTextBrush}"
                            VerticalAlignment="Center"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                     <Button x:Name="PauseButton"
                             Content="⏸  Пауза"
-                            Style="{StaticResource FlatButton}"
+                            Style="{DynamicResource FlatButton}"
                             Margin="0,0,10,0"
                             Click="PauseButton_Click"/>
                     <Button x:Name="RestartButton"
                             Content="🔄  Заново"
-                            Style="{StaticResource PrimaryButton}"
+                            Style="{DynamicResource PrimaryButton}"
                             Click="RestartButton_Click"/>
                 </StackPanel>
             </Grid>

@@ -1,0 +1,30 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Main menu -->
+    <sys:String x:Key="Menu_Home">Home</sys:String>
+    <sys:String x:Key="Menu_AllGames">All games</sys:String>
+    <sys:String x:Key="Menu_Favorites">Favorites</sys:String>
+    <sys:String x:Key="Menu_Settings">Settings</sys:String>
+
+    <!-- Home screen -->
+    <sys:String x:Key="Home_Title">Choose a game</sys:String>
+    <sys:String x:Key="Home_Subtitle">Quickly switch your brain for a couple of minutes</sys:String>
+
+    <!-- Common buttons -->
+    <sys:String x:Key="Btn_Play">Play</sys:String>
+    <sys:String x:Key="Btn_Back">Back</sys:String>
+    <sys:String x:Key="Btn_Exit">Exit</sys:String>
+    <sys:String x:Key="Btn_NewGame">New game</sys:String>
+
+    <!-- Settings -->
+    <sys:String x:Key="Settings_Title">Settings</sys:String>
+    <sys:String x:Key="Settings_Theme">Theme</sys:String>
+    <sys:String x:Key="Settings_Language">Language / Язык</sys:String>
+    <sys:String x:Key="Settings_Volume">Music volume</sys:String>
+    <sys:String x:Key="Settings_Shuffle">Shuffle tracks</sys:String>
+    <sys:String x:Key="Settings_OpenPlugins">Open plugins folder</sys:String>
+    <sys:String x:Key="Settings_OpenData">Open data folder</sys:String>
+
+</ResourceDictionary>

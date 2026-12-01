@@ -109,12 +109,12 @@ namespace gamelibrary4.Views
                 FontSize = 12,
                 Margin = new Thickness(0, 6, 0, 0),
                 HorizontalAlignment = HorizontalAlignment.Center,
-                Foreground = (Brush)FindResource("TextBrush")
+                Foreground = (Brush)TryFindResource("TextBrush")
             });
 
             var btn = new Button
             {
-                Style = (Style)FindResource("RingButton"),
+                Style = (Style)TryFindResource("RingButton"),
                 Content = stack,
                 Tag = module.Key
             };
@@ -149,8 +149,8 @@ namespace gamelibrary4.Views
                 Tag = module.Key,
                 Cursor = System.Windows.Input.Cursors.Hand,
                 Foreground = isFav
-                    ? (Brush)FindResource("CoralBrush")
-                    : (Brush)FindResource("MutedTextBrush"),
+                    ? (Brush)TryFindResource("CoralBrush")
+                    : (Brush)TryFindResource("MutedTextBrush"),
                 Background = new SolidColorBrush(Color.FromArgb(0xAA, 0x2D, 0x14, 0x2C)),
                 BorderThickness = new Thickness(0),
                 ToolTip = isFav ? "Убрать из избранного" : "Добавить в избранное"
@@ -175,8 +175,8 @@ namespace gamelibrary4.Views
                 bool nowFav = Services.UserService.IsFavorite(module.Key);
                 star.Content = nowFav ? "★" : "☆";
                 star.Foreground = nowFav
-                    ? (Brush)FindResource("CoralBrush")
-                    : (Brush)FindResource("MutedTextBrush");
+                    ? (Brush)TryFindResource("CoralBrush")
+                    : (Brush)TryFindResource("MutedTextBrush");
                 star.ToolTip = nowFav ? "Убрать из избранного" : "Добавить в избранное";
 
                 e.Handled = true;   // не даём клику "провалиться" в кнопку игры

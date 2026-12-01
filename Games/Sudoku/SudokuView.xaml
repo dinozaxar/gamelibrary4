@@ -60,22 +60,22 @@
                 <!-- Кнопки -->
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                     <Button Content="🔄  Новая"
-                            Style="{StaticResource PrimaryButton}"
+                            Style="{DynamicResource PrimaryButton}"
                             Padding="14,8"
                             Margin="0,0,8,0"
                             Click="NewGameButton_Click"/>
                     <Button Content="✔  Проверить"
-                            Style="{StaticResource FlatButton}"
+                            Style="{DynamicResource FlatButton}"
                             Padding="14,8"
                             Margin="0,0,8,0"
                             Click="CheckButton_Click"/>
                     <Button Content="💡  Подсказка"
-                            Style="{StaticResource FlatButton}"
+                            Style="{DynamicResource FlatButton}"
                             Padding="14,8"
                             Margin="0,0,8,0"
                             Click="HintButton_Click"/>
                     <Button Content="🧹  Очистить"
-                            Style="{StaticResource FlatButton}"
+                            Style="{DynamicResource FlatButton}"
                             Padding="14,8"
                             Click="ClearButton_Click"/>
                 </StackPanel>
@@ -132,19 +132,19 @@
                                Margin="0,0,0,12"/>
 
                     <UniformGrid Rows="3" Columns="3" Width="180" Height="180">
-                        <Button Content="1" Tag="1" Style="{StaticResource FlatButton}" Margin="3" FontSize="20" FontWeight="Bold" Click="DigitButton_Click"/>
-                        <Button Content="2" Tag="2" Style="{StaticResource FlatButton}" Margin="3" FontSize="20" FontWeight="Bold" Click="DigitButton_Click"/>
-                        <Button Content="3" Tag="3" Style="{StaticResource FlatButton}" Margin="3" FontSize="20" FontWeight="Bold" Click="DigitButton_Click"/>
-                        <Button Content="4" Tag="4" Style="{StaticResource FlatButton}" Margin="3" FontSize="20" FontWeight="Bold" Click="DigitButton_Click"/>
-                        <Button Content="5" Tag="5" Style="{StaticResource FlatButton}" Margin="3" FontSize="20" FontWeight="Bold" Click="DigitButton_Click"/>
-                        <Button Content="6" Tag="6" Style="{StaticResource FlatButton}" Margin="3" FontSize="20" FontWeight="Bold" Click="DigitButton_Click"/>
-                        <Button Content="7" Tag="7" Style="{StaticResource FlatButton}" Margin="3" FontSize="20" FontWeight="Bold" Click="DigitButton_Click"/>
-                        <Button Content="8" Tag="8" Style="{StaticResource FlatButton}" Margin="3" FontSize="20" FontWeight="Bold" Click="DigitButton_Click"/>
-                        <Button Content="9" Tag="9" Style="{StaticResource FlatButton}" Margin="3" FontSize="20" FontWeight="Bold" Click="DigitButton_Click"/>
+                        <Button Content="1" Tag="1" Style="{DynamicResource FlatButton}" Margin="3" FontSize="20" FontWeight="Bold" Click="DigitButton_Click"/>
+                        <Button Content="2" Tag="2" Style="{DynamicResource FlatButton}" Margin="3" FontSize="20" FontWeight="Bold" Click="DigitButton_Click"/>
+                        <Button Content="3" Tag="3" Style="{DynamicResource FlatButton}" Margin="3" FontSize="20" FontWeight="Bold" Click="DigitButton_Click"/>
+                        <Button Content="4" Tag="4" Style="{DynamicResource FlatButton}" Margin="3" FontSize="20" FontWeight="Bold" Click="DigitButton_Click"/>
+                        <Button Content="5" Tag="5" Style="{DynamicResource FlatButton}" Margin="3" FontSize="20" FontWeight="Bold" Click="DigitButton_Click"/>
+                        <Button Content="6" Tag="6" Style="{DynamicResource FlatButton}" Margin="3" FontSize="20" FontWeight="Bold" Click="DigitButton_Click"/>
+                        <Button Content="7" Tag="7" Style="{DynamicResource FlatButton}" Margin="3" FontSize="20" FontWeight="Bold" Click="DigitButton_Click"/>
+                        <Button Content="8" Tag="8" Style="{DynamicResource FlatButton}" Margin="3" FontSize="20" FontWeight="Bold" Click="DigitButton_Click"/>
+                        <Button Content="9" Tag="9" Style="{DynamicResource FlatButton}" Margin="3" FontSize="20" FontWeight="Bold" Click="DigitButton_Click"/>
                     </UniformGrid>
 
                     <Button Content="⌫  Стереть"
-                            Style="{StaticResource FlatButton}"
+                            Style="{DynamicResource FlatButton}"
                             Margin="0,12,0,0"
                             Padding="10,8"
                             Click="EraseButton_Click"/>

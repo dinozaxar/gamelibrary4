@@ -1,0 +1,41 @@
+﻿<UserControl x:Class="gamelibrary4.Games.ConnectFour.ConnectFourView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="800" d:DesignWidth="1200">
+
+    <Grid Margin="20" Background="{DynamicResource SurfaceBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,12">
+            <TextBlock Text="Четыре в ряд" FontSize="26" FontWeight="Bold"
+                       Foreground="{DynamicResource TextBrush}" HorizontalAlignment="Center"/>
+            <TextBlock x:Name="StatusText" Text="Ход красных" FontSize="16"
+                       Foreground="{DynamicResource MutedTextBrush}"
+                       HorizontalAlignment="Center" Margin="0,6,0,0"/>
+        </StackPanel>
+
+        <!-- Кнопки сброса в столбцы -->
+        <UniformGrid Grid.Row="1" x:Name="DropButtons" Rows="1" Columns="7"
+                     Width="560" HorizontalAlignment="Center" Margin="0,0,0,4"/>
+
+        <!-- Поле -->
+        <Border Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center"
+                BorderThickness="3" BorderBrush="{DynamicResource AccentBrush}"
+                CornerRadius="8" Padding="6" Background="#FF1B3A6B">
+            <UniformGrid x:Name="BoardGrid" Rows="6" Columns="7" Width="560" Height="440"/>
+        </Border>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,16,0,0">
+            <Button Content="Новая игра" Click="NewGame_Click" Margin="0,0,12,0" Padding="16,8"/>
+            <Button Content="Выход" Click="Exit_Click" Padding="16,8"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -51,7 +51,7 @@
                                         FontSize="14"
                                         Cursor="Hand"
                                         Click="NavButton_Click"
-                                        Style="{StaticResource FlatButton}"/>
+                                        Style="{DynamicResource FlatButton}"/>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>

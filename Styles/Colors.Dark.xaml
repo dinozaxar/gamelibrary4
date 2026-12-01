@@ -31,41 +31,41 @@
     <Color x:Key="OverlayMedium">#55FFFFFF</Color>
 
     <!-- ==================== КИСТИ ==================== -->
-    <SolidColorBrush x:Key="CoralBrush"    Color="{StaticResource CoralColor}"/>
-    <SolidColorBrush x:Key="CrimsonBrush"  Color="{StaticResource CrimsonColor}"/>
-    <SolidColorBrush x:Key="BurgundyBrush" Color="{StaticResource BurgundyColor}"/>
-    <SolidColorBrush x:Key="PurpleBrush"   Color="{StaticResource PurpleColor}"/>
-    <SolidColorBrush x:Key="DarkBrush"     Color="{StaticResource DarkColor}"/>
+    <SolidColorBrush x:Key="CoralBrush"    Color="{DynamicResource CoralColor}"/>
+    <SolidColorBrush x:Key="CrimsonBrush"  Color="{DynamicResource CrimsonColor}"/>
+    <SolidColorBrush x:Key="BurgundyBrush" Color="{DynamicResource BurgundyColor}"/>
+    <SolidColorBrush x:Key="PurpleBrush"   Color="{DynamicResource PurpleColor}"/>
+    <SolidColorBrush x:Key="DarkBrush"     Color="{DynamicResource DarkColor}"/>
 
-    <SolidColorBrush x:Key="TextBrush"      Color="{StaticResource TextColor}"/>
-    <SolidColorBrush x:Key="MutedTextBrush" Color="{StaticResource MutedText}"/>
-    <SolidColorBrush x:Key="AccentBrush"    Color="{StaticResource CoralColor}"/>
+    <SolidColorBrush x:Key="TextBrush"      Color="{DynamicResource TextColor}"/>
+    <SolidColorBrush x:Key="MutedTextBrush" Color="{DynamicResource MutedText}"/>
+    <SolidColorBrush x:Key="AccentBrush"    Color="{DynamicResource CoralColor}"/>
 
-    <SolidColorBrush x:Key="SurfaceBrush"     Color="{StaticResource SurfaceColor}"/>
-    <SolidColorBrush x:Key="SurfaceSoftBrush" Color="{StaticResource SurfaceSoftColor}"/>
-    <SolidColorBrush x:Key="SurfaceDeepBrush" Color="{StaticResource SurfaceDeepColor}"/>
+    <SolidColorBrush x:Key="SurfaceBrush"     Color="{DynamicResource SurfaceColor}"/>
+    <SolidColorBrush x:Key="SurfaceSoftBrush" Color="{DynamicResource SurfaceSoftColor}"/>
+    <SolidColorBrush x:Key="SurfaceDeepBrush" Color="{DynamicResource SurfaceDeepColor}"/>
 
-    <SolidColorBrush x:Key="BoardBgBrush"     Color="{StaticResource BoardBgColor}"/>
-    <SolidColorBrush x:Key="CellClosedBrush"  Color="{StaticResource CellClosedColor}"/>
-    <SolidColorBrush x:Key="CellOpenBrush"    Color="{StaticResource CellOpenColor}"/>
-    <SolidColorBrush x:Key="CellFlaggedBrush" Color="{StaticResource CellFlaggedColor}"/>
+    <SolidColorBrush x:Key="BoardBgBrush"     Color="{DynamicResource BoardBgColor}"/>
+    <SolidColorBrush x:Key="CellClosedBrush"  Color="{DynamicResource CellClosedColor}"/>
+    <SolidColorBrush x:Key="CellOpenBrush"    Color="{DynamicResource CellOpenColor}"/>
+    <SolidColorBrush x:Key="CellFlaggedBrush" Color="{DynamicResource CellFlaggedColor}"/>
 
-    <SolidColorBrush x:Key="XBrush" Color="{StaticResource XColor}"/>
-    <SolidColorBrush x:Key="OBrush" Color="{StaticResource OColor}"/>
+    <SolidColorBrush x:Key="XBrush" Color="{DynamicResource XColor}"/>
+    <SolidColorBrush x:Key="OBrush" Color="{DynamicResource OColor}"/>
 
-    <SolidColorBrush x:Key="OverlayWeakBrush"   Color="{StaticResource OverlayWeak}"/>
-    <SolidColorBrush x:Key="OverlayMediumBrush" Color="{StaticResource OverlayMedium}"/>
+    <SolidColorBrush x:Key="OverlayWeakBrush"   Color="{DynamicResource OverlayWeak}"/>
+    <SolidColorBrush x:Key="OverlayMediumBrush" Color="{DynamicResource OverlayMedium}"/>
 
     <!-- Градиенты -->
     <LinearGradientBrush x:Key="WindowBackground" StartPoint="0,1" EndPoint="0,0">
-        <GradientStop Color="{StaticResource DarkColor}"     Offset="0"/>
-        <GradientStop Color="{StaticResource PurpleColor}"   Offset="0.6"/>
-        <GradientStop Color="{StaticResource BurgundyColor}" Offset="1"/>
+        <GradientStop Color="{DynamicResource DarkColor}"     Offset="0"/>
+        <GradientStop Color="{DynamicResource PurpleColor}"   Offset="0.6"/>
+        <GradientStop Color="{DynamicResource BurgundyColor}" Offset="1"/>
     </LinearGradientBrush>
 
     <LinearGradientBrush x:Key="AccentGradient" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="{StaticResource CoralColor}"   Offset="0"/>
-        <GradientStop Color="{StaticResource CrimsonColor}" Offset="1"/>
+        <GradientStop Color="{DynamicResource CoralColor}"   Offset="0"/>
+        <GradientStop Color="{DynamicResource CrimsonColor}" Offset="1"/>
     </LinearGradientBrush>
 
     <!-- Градиент змейки (голова → хвост) -->

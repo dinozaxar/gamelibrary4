@@ -58,7 +58,7 @@
                 <Button Grid.Column="2"
                         x:Name="RestartButton"
                         Content="🔄  Заново"
-                        Style="{StaticResource PrimaryButton}"
+                        Style="{DynamicResource PrimaryButton}"
                         Click="RestartButton_Click"/>
             </Grid>
         </Border>

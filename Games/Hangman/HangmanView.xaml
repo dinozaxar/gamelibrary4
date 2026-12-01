@@ -58,7 +58,7 @@
                 <Button Grid.Column="2"
                         x:Name="RestartButton"
                         Content="🔄  Новое слово"
-                        Style="{StaticResource PrimaryButton}"
+                        Style="{DynamicResource PrimaryButton}"
                         Click="RestartButton_Click"/>
             </Grid>
         </Border>
@@ -152,7 +152,7 @@
                                         FontSize="16"
                                         FontWeight="SemiBold"
                                         Cursor="Hand"
-                                        Style="{StaticResource FlatButton}"
+                                        Style="{DynamicResource FlatButton}"
                                         Padding="0"
                                         Click="LetterButton_Click"/>
                             </DataTemplate>
