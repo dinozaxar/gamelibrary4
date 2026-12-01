@@ -38,20 +38,39 @@ namespace gamelibrary4
             };
             ContentHost.Content = login;
         }
-		private void CloseCurrentGame()
-		{
-			if (ContentHost.Content is Games.TicTacToe.TicTacToeView ttt)
-				ttt.Shutdown();
-		}
+        private void CloseCurrentGame()
+        {
+            if (ContentHost.Content is gamelibrary4.Core.IGameControl game)
+            {
+                game.StopGame();
+            }
+
+            // На всякий случай для крестиков-ноликов (если используешь старый метод)
+            if (ContentHost.Content is Games.TicTacToe.TicTacToeView ttt)
+            {
+                ttt.Shutdown();
+            }
+        }
 
         private void OnThemeChanged()
         {
-            // Если пользователь уже залогинен — пересоздаём текущий экран,
-            // чтобы все хардкод-элементы перерисовались.
             if (Services.UserService.CurrentUser != null)
             {
-                // Не сбрасываем положение — просто идём на главную
-                ShowHome();
+                // Запоминаем, что было открыто
+                var currentContent = ContentHost.Content;
+
+                if (currentContent is HomeView) ShowHome();
+                else if (currentContent is FavoritesView) ShowFavorites();
+                else if (currentContent is AllGamesView) ShowAllGames();
+                else if (currentContent is RecordsView) ShowRecords();
+                else if (currentContent is ProfileView) ShowProfile();
+                else if (currentContent is DocsView) ShowDocs();
+                else
+                {
+                    // Если открыта игра — лучше выйти на главную,
+                    // так как пересоздавать состояние игры на лету сложно и опасно.
+                    ShowHome();
+                }
             }
         }
         private void ShowHome()
@@ -118,6 +137,16 @@ namespace gamelibrary4
             CloseCurrentGame();
             ContentHost.Content = new DocsView();
         }
+
+        private void ShowAllGames()
+        {
+            CloseCurrentGame();
+            var view = new AllGamesView();
+            view.GameRequested += OnGameRequested;
+            ContentHost.Content = view;
+        }
+
+        private void AllGamesButton_Click(object sender, RoutedEventArgs e) => ShowAllGames();
 
         private void DocsButton_Click(object sender, RoutedEventArgs e) => ShowDocs();
         private void LogoutButton_Click(object sender, RoutedEventArgs e)

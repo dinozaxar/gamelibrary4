@@ -10,7 +10,7 @@ using gamelibrary4.Games.TicTacToe.Network;
 
 namespace gamelibrary4.Games.TicTacToe
 {
-    public partial class TicTacToeView : UserControl
+    public partial class TicTacToeView : UserControl, gamelibrary4.Core.IGameControl
     {
         private const int DefaultPort = 55555;
 
@@ -32,6 +32,8 @@ namespace gamelibrary4.Games.TicTacToe
         {
             InitializeComponent();
         }
+
+
 
         // ================================================================
         //  ЛОББИ
@@ -404,7 +406,7 @@ namespace gamelibrary4.Games.TicTacToe
                 return "127.0.0.1";
             }
         }
-
+        public void StopGame() => CleanupNetwork();
         // Аккуратно закрываем сеть при уходе с экрана
         public void Shutdown()
         {

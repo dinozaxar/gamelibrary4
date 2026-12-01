@@ -7,22 +7,34 @@
              d:DesignHeight="600" d:DesignWidth="1000">
 
     <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- заголовок -->
+            <RowDefinition Height="*"/>
+            <!-- кольцо -->
+            <RowDefinition Height="Auto"/>
+            <!-- подсказка снизу -->
+        </Grid.RowDefinitions>
+
         <!-- Заголовок -->
-        <StackPanel VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,20,0,0">
+        <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,20,0,10">
             <TextBlock Text="Выбери игру"
-                       FontSize="26" FontWeight="Bold"
-                       Foreground="{DynamicResource TextBrush}"
-                       HorizontalAlignment="Center"/>
+                   FontSize="26" FontWeight="Bold"
+                   Foreground="{DynamicResource TextBrush}"
+                   HorizontalAlignment="Center"/>
             <TextBlock Text="Быстро переключи мозг на пару минут"
-                       FontSize="13"
-                       Foreground="{DynamicResource MutedTextBrush}"
-                       Margin="0,6,0,0"
-                       HorizontalAlignment="Center"/>
+                   FontSize="13"
+                   Foreground="{DynamicResource MutedTextBrush}"
+                   Margin="0,6,0,0"
+                   HorizontalAlignment="Center"/>
         </StackPanel>
 
+
         <!-- Круговое кольцо -->
-        <Grid x:Name="RingRoot" Width="520" Height="520"
-              HorizontalAlignment="Center" VerticalAlignment="Center">
+        <Grid Grid.Row="1"
+          x:Name="RingRoot"
+          Width="520" Height="520"
+          HorizontalAlignment="Center" VerticalAlignment="Center">
 
             <!-- Внешнее кольцо -->
             <Ellipse Width="500" Height="500"
@@ -62,13 +74,17 @@
                                Margin="0,4,0,0"
                                HorizontalAlignment="Center"/>
                     <Button x:Name="PlayButton" Content="Играть ▶"
-                            Margin="0,14,0,0"
-                            Padding="18,8"
-                            FontSize="13"
-                            Foreground="White"
-                            Background="{DynamicResource AccentBrush}"
-                            BorderThickness="0"
-                            Cursor="Hand">
+        Width="90"
+        MinWidth="60"
+        MaxWidth="130"
+        HorizontalAlignment="Center"
+        Margin="0,14,0,0"
+        Padding="18,8"
+        FontSize="13"
+        Foreground="White"
+        Background="{DynamicResource AccentBrush}"
+        BorderThickness="0"
+        Cursor="Hand">
                         <Button.Resources>
                             <Style TargetType="Button">
                                 <Setter Property="Template">
@@ -90,10 +106,11 @@
         </Grid>
 
         <!-- Подсказка снизу -->
-        <TextBlock Text="Скоро здесь появятся ваши любимые игры — выберите любую, чтобы начать"
-                   HorizontalAlignment="Center" VerticalAlignment="Bottom"
-                   Margin="0,0,0,24"
-                   FontSize="12"
-                   Foreground="{DynamicResource MutedTextBrush}"/>
+        <TextBlock Grid.Row="2"
+               Text="Скоро здесь появятся ваши любимые игры — выберите любую, чтобы начать"
+               HorizontalAlignment="Center"
+               Margin="0,0,0,20"
+               FontSize="12"
+               Foreground="{DynamicResource MutedTextBrush}"/>
     </Grid>
 </UserControl>
